@@ -8,10 +8,10 @@ index 5548c67..89cc72f 100644
  
  # C sources that can be compiled in ARM or THUMB mode depending on the global
  # setting.
-+GIT_REV=$(shell git rev-parse HEAD | cut -c1-7)
-+timestamp.c:
-+       @date +'const char timestamp[] = "%Y-%m-%d %H:%M:%S";' > $@
-+       @echo  'const char gitrev[] = "$(GIT_REV)";' >> $@
++GIT_REV=$(shell git describe --abbrev=7 --dirty --always --tags)
++version.c:
++       @echo  'const char version[] = "$(GIT_REV)";' > $@
++       @date +'const char timestamp[] = "%Y-%m-%d %H:%M:%S";' >> $@
 +
  CSRC = $(STARTUPSRC) \
         $(KERNSRC) \
@@ -20,7 +20,7 @@ index 5548c67..89cc72f 100644
         flash_helper.c \
         mc_interface.c \
         mcpwm_foc.c \
-+       timestamp.c \
++       version.c \
         $(HWSRC) \
         $(APPSRC) \
         $(NRFSRC)
@@ -28,7 +28,7 @@ index 5548c67..89cc72f 100644
  
  build/$(PROJECT).bin: build/$(PROJECT).elf 
         $(BIN) build/$(PROJECT).elf build/$(PROJECT).bin
-+       rm -rf timestamp.c
++       rm -rf version.c
  
  # Program
  upload: build/$(PROJECT).bin
